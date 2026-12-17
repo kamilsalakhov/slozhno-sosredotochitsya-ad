@@ -1,13 +1,8 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
+/* Принудительная светлая тема */
 :root.theme-light {
+  color-scheme: light;
   --bg-color: #fff1f7;
   --accent-color: #ff8dcb;
-  --accent-soft-color: #353430;
   --text-color: #353430;
   --title-color: #ffc2e6;
   --title-shadow-color: #ff8dcb;
@@ -17,13 +12,16 @@
   --title-decor-text-color: #353430;
   --page-bg-image: url('../images/cover-image-light.png');
   --theme-control-color: #353430;
+  --theme-hover-color: rgb(53 52 48 / 40%);
+  --rec-display: none;
 }
 
+/* Системная тема используется только в режиме «Авто». */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not(.theme-dark):not(.theme-light) {
+    color-scheme: light;
     --bg-color: #fff1f7;
     --accent-color: #ff8dcb;
-    --accent-soft-color: #353430;
     --text-color: #353430;
     --title-color: #ffc2e6;
     --title-shadow-color: #ff8dcb;
@@ -33,9 +31,20 @@
     --title-decor-text-color: #353430;
     --page-bg-image: url('../images/cover-image-light.png');
     --theme-control-color: #353430;
+    --theme-hover-color: rgb(53 52 48 / 40%);
+    --rec-display: none;
   }
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+/* На широком макете у светлого заголовка более насыщенная тень. */
+@media (width >= 1024px) {
+  :root.theme-light {
+    --title-shadow-color: #ff0070;
+  }
+}
+
+@media (width >= 1024px) and (prefers-color-scheme: light) {
+  :root:not(.theme-dark):not(.theme-light) {
+    --title-shadow-color: #ff0070;
+  }
 }

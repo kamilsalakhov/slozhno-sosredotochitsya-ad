@@ -1,24 +1,17 @@
-/*
-  Специально для тёмной темы при наличии класса,
-  здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
+/* Принудительная тёмная тема */
 :root.theme-dark {
+  color-scheme: dark;
   --bg-color: #000028;
   --accent-color: #ff0070;
-  --accent-soft-color: #f1b2ce;
   --text-color: #f1b2ce;
   --title-color: #db00ff;
   --title-shadow-color: #ff0070;
   --section-title-color: #ff0070;
   --rec-color: #ff0070;
-  --decor-border-color: var(--accent-color);
+  --decor-border-color: #ff0070;
   --title-decor-text-color: #000028;
   --page-bg-image: url('../images/cover-image-dark.png');
-  --theme-control-color: var(--accent-color);
-}
-
-.theme-dark .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+  --theme-control-color: #ff0070;
+  --theme-hover-color: rgb(255 0 112 / 40%);
+  --rec-display: inline-flex;
 }
